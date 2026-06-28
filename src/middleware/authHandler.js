@@ -3,7 +3,7 @@ import User from '../models/User.js';
 import { createAppError } from '../utils/createAppError.js';
 
 const authenticate = async (req, res, next) => {
-    const token = req.header('Authorization')?.replace('Bearer ', '');
+    const token = req.header('Authorization')?.replace('Bearer ', '').trim();
     
     if (!token) {
         throw createAppError('No token provided, authorization denied.', 401);

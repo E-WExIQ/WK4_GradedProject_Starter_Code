@@ -116,7 +116,7 @@ export const updateQuestionService = async (id, title, description, tags, logged
 		throw createAppError('Question not found', 404);
 	}
 
-	if (question.author.toString() !== loggedInUser.id && !loggedInUser.isAdmin) {
+	if (question.author.toString() !== loggedInUser.id.toString() && !loggedInUser.isAdmin) {
 		throw createAppError('Not authorized to update this question', 403);
 	}
 
@@ -157,7 +157,7 @@ export const deleteQuestionService = async (id, loggedInUser) => {
 		throw createAppError('Question not found', 404);
 	}
 
-	if (question.author.toString() !== loggedInUser.id && !loggedInUser.isAdmin) {
+	if (question.author.toString() !== loggedInUser.id.toString() && !loggedInUser.isAdmin) {
 		throw createAppError('Not authorized to delete this question', 403);
 	}
 
